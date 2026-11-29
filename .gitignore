@@ -1,0 +1,27 @@
+# Python & Test
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Env & IDE
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime & Rahasia
+.env
+instance/
+*.db
+*.sqlite3
+*.log
+
+# Referensi internal
+refrensi/
+referensi/

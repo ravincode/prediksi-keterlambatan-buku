@@ -1,0 +1,25 @@
+======================================================================
+HASIL PENGUJIAN END-TO-END — PERPUSTAKAAN (PORT 5051)
+Endpoint: http://localhost:5051/predict
+======================================================================
+
+--- 1. Pengujian 3 Skenario Valid ---
+HTTP 200 | {'jumlah_buku': 2, 'rata_lama_pinjam': 4.5, 'jenis_anggota': 1} -> {'label': 'Tepat Waktu', 'model_version': 'mlp_perpustakaan_v1.0', 'prediksi': 0, 'probabilitas': 0.938}
+HTTP 200 | {'jumlah_buku': 7, 'rata_lama_pinjam': 18.0, 'jenis_anggota': 0} -> {'label': 'Terlambat', 'model_version': 'mlp_perpustakaan_v1.0', 'prediksi': 1, 'probabilitas': 0.997}
+HTTP 200 | {'jumlah_buku': 4, 'rata_lama_pinjam': 11.0, 'jenis_anggota': 0} -> {'label': 'Terlambat', 'model_version': 'mlp_perpustakaan_v1.0', 'prediksi': 1, 'probabilitas': 0.781}
+
+--- 2. Pengujian Validasi Error (HTTP 400) ---
+HTTP 400 | {'jumlah_buku': 3, 'rata_lama_pinjam': 7.0} -> {'error': "Field hilang: 'jenis_anggota'"}
+
+--- 3. Pengujian Endpoint Statistik Bulanan (/stats/bulanan) ---
+HTTP 200 | [{'bulan': '2026-11', 'diprediksi_terlambat': 2, 'rata_probabilitas': 0.906, 'total_permintaan': 3}]
+
+--- 4. Hasil Kueri SQLite: SELECT * FROM log_prediksi; ---
++----+---------------------+---------+-------------+------------------+---------------+----------+-------------+--------------+-----------------------+
+| id | waktu               | bulan   | jumlah_buku | rata_lama_pinjam | jenis_anggota | prediksi | label       | probabilitas | model_version         |
++----+---------------------+---------+-------------+------------------+---------------+----------+-------------+--------------+-----------------------+
+| 1  | 2026-11-29T07:10:11 | 2026-11 | 2           | 4.5              | 1             | 0        | Tepat Waktu | 0.9382       | mlp_perpustakaan_v1.0 |
+| 2  | 2026-11-29T07:10:13 | 2026-11 | 7           | 18.0             | 0             | 1        | Terlambat   | 0.9972       | mlp_perpustakaan_v1.0 |
+| 3  | 2026-11-29T07:10:15 | 2026-11 | 4           | 11.0             | 0             | 1        | Terlambat   | 0.7812       | mlp_perpustakaan_v1.0 |
++----+---------------------+---------+-------------+------------------+---------------+----------+-------------+--------------+-----------------------+
+Total baris tercatat pada log_prediksi.db: 3

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediksi Keterlambatan Pengembalian Buku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="pixel-header">
+      <div class="header-top">
+        <div class="app-icon" aria-hidden="true">
+          <span class="material-symbols-rounded">local_library</span>
+        </div>
+        <span id="healthPill" class="meta-pill" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="healthText">Memeriksa layanan...</span>
+        </span>
+      </div>
+      <h1 class="display-title">Prediksi Keterlambatan Buku</h1>
+      <p class="display-subtitle">Sistem Informasi Perpustakaan berbasis Machine Learning dengan riwayat log, statistik bulanan, dan transparansi evaluasi model.</p>
+    </header>
+
+    <!-- Navigasi Segmented Pill (3 Tab) -->
+    <nav class="segmented-nav" role="tablist" aria-label="Menu utama aplikasi">
+      <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" aria-controls="panel-predict" data-tab="predict">
+        <span class="material-symbols-rounded" aria-hidden="true">analytics</span>
+        <span>Prediksi</span>
+      </button>
+      <button type="button" class="seg-btn" role="tab" aria-selected="false" aria-controls="panel-dashboard" data-tab="dashboard">
+        <span class="material-symbols-rounded" aria-hidden="true">monitoring</span>
+        <span>Dashboard &amp; Riwayat</span>
+      </button>
+      <button type="button" class="seg-btn" role="tab" aria-selected="false" aria-controls="panel-model" data-tab="model">
+        <span class="material-symbols-rounded" aria-hidden="true">neurology</span>
+        <span>Info Model AI</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: PREDIKSI -->
+    <div id="panel-predict" class="tab-panel" role="tabpanel">
+      <section class="surface-card">
+        <p class="section-caption">Riwayat Peminjaman</p>
+
+        <form id="predictForm" novalidate>
+          <div class="settings-group">
+            <div class="setting-tile">
+              <div class="tile-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">auto_stories</span>
+              </div>
+              <div class="tile-body">
+                <label for="jumlah_buku">Jumlah Buku Dipinjam</label>
+                <span class="tile-helper">Rentang valid 1 hingga 20 buku per transaksi</span>
+              </div>
+              <div class="tile-input-wrap">
+                <input type="number" id="jumlah_buku" name="jumlah_buku" min="1" max="20" placeholder="4" required>
+              </div>
+            </div>
+
+            <div class="setting-tile">
+              <div class="tile-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">schedule</span>
+              </div>
+              <div class="tile-body">
+                <label for="rata_lama_pinjam">Rata-rata Lama Pinjam</label>
+                <span class="tile-helper">Durasi historis peminjaman (0 hingga 90 hari)</span>
+              </div>
+              <div class="tile-input-wrap">
+                <input type="number" id="rata_lama_pinjam" name="rata_lama_pinjam" step="0.1" min="0" max="90" placeholder="12.5" required>
+              </div>
+            </div>
+
+            <div class="setting-tile">
+              <div class="tile-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">badge</span>
+              </div>
+              <div class="tile-body">
+                <label for="jenis_anggota">Jenis Anggota</label>
+                <span class="tile-helper">Status keanggotaan perpustakaan kampus</span>
+              </div>
+              <div class="tile-select-wrap">
+                <select id="jenis_anggota" name="jenis_anggota">
+                  <option value="0">Mahasiswa</option>
+                  <option value="1">Dosen / Tendik</option>
+                </select>
+                <span class="material-symbols-rounded select-chevron" aria-hidden="true">expand_more</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="btnSubmit" class="pill-btn btn-predict">
+              <span class="material-symbols-rounded" aria-hidden="true">analytics</span>
+              Prediksi
+            </button>
+            <button type="button" id="btnReset" class="pill-btn btn-reset">
+              <span class="material-symbols-rounded" aria-hidden="true">restart_alt</span>
+              Reset
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="widget-wrap" aria-live="polite">
+        <div id="hasil" class="pixel-widget">
+          <div class="widget-empty">
+            <span class="material-symbols-rounded" aria-hidden="true">insights</span>
+            <span>Lengkapi data peminjaman di atas, lalu tekan <strong>Prediksi</strong> untuk melihat estimasi ketepatan pengembalian dan saran tindak lanjut.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: DASHBOARD & RIWAYAT -->
+    <div id="panel-dashboard" class="tab-panel" role="tabpanel" hidden>
+      <section class="surface-card">
+        <div class="section-header-row">
+          <p class="section-caption">Ringkasan Statistik Bulanan</p>
+          <button type="button" id="btnRefreshDashboard" class="pill-btn pill-btn-sm btn-surface">
+            <span class="material-symbols-rounded" aria-hidden="true">refresh</span>
+            Muat Ulang
+          </button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">
+              <span class="material-symbols-rounded" aria-hidden="true">receipt_long</span>
+              Total Prediksi
+            </div>
+            <div id="kpiTotal" class="kpi-value">0</div>
+            <div class="kpi-sub">Tercatat di SQLite</div>
+          </div>
+          <div class="kpi-card is-warn">
+            <div class="kpi-label">
+              <span class="material-symbols-rounded" aria-hidden="true">history_toggle_off</span>
+              Potensi Terlambat
+            </div>
+            <div id="kpiLate" class="kpi-value">0</div>
+            <div class="kpi-sub">Perlu pengingat dini</div>
+          </div>
+          <div class="kpi-card is-accent">
+            <div class="kpi-label">
+              <span class="material-symbols-rounded" aria-hidden="true">percent</span>
+              Rasio Terlambat
+            </div>
+            <div id="kpiRatio" class="kpi-value">0%</div>
+            <div class="kpi-sub">Proporsi kelas positif</div>
+          </div>
+        </div>
+
+        <div id="monthlyStatsList" class="monthly-list">
+          <div class="empty-state">Memuat statistik bulanan...</div>
+        </div>
+      </section>
+
+      <section class="surface-card">
+        <div class="section-header-row">
+          <p class="section-caption">Riwayat Log Prediksi</p>
+          <a id="btnExportCsv" href="/api/logs?format=csv" class="pill-btn pill-btn-sm btn-tonal">
+            <span class="material-symbols-rounded" aria-hidden="true">download</span>
+            Unduh CSV
+          </a>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-select-wrap">
+            <select id="filterBulan" class="filter-select" aria-label="Filter bulan">
+              <option value="">Semua Bulan</option>
+            </select>
+            <span class="material-symbols-rounded select-chevron" aria-hidden="true">expand_more</span>
+          </div>
+
+          <div class="filter-select-wrap">
+            <select id="filterPrediksi" class="filter-select" aria-label="Filter status prediksi">
+              <option value="">Semua Status</option>
+              <option value="1">Terlambat (1)</option>
+              <option value="0">Tepat Waktu (0)</option>
+            </select>
+            <span class="material-symbols-rounded select-chevron" aria-hidden="true">expand_more</span>
+          </div>
+
+          <span class="filter-spacer"></span>
+          <span id="logsCountLabel" class="monthly-meta">0 baris</span>
+        </div>
+
+        <div id="logsTableWrap" class="table-wrap">
+          <div class="empty-state">Memuat riwayat log prediksi...</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: INFO MODEL AI -->
+    <div id="panel-model" class="tab-panel" role="tabpanel" hidden>
+      <section class="surface-card">
+        <p class="section-caption">Profil Model Aktif</p>
+        <div id="modelProfileGrid" class="model-meta-grid">
+          <div class="empty-state">Memuat informasi model...</div>
+        </div>
+
+        <p class="section-caption">Metrik Evaluasi Hold-out Test Set &amp; 5-Fold CV</p>
+        <div id="modelMetricsGrid" class="kpi-grid kpi-grid-4"></div>
+      </section>
+
+      <section class="surface-card">
+        <p class="section-caption">Confusion Matrix (Hold-out Test Set)</p>
+        <div id="modelCmGrid" class="cm-grid"></div>
+      </section>
+
+      <section class="surface-card">
+        <p class="section-caption">Perbandingan Model (Stratified 5-Fold CV)</p>
+        <div id="modelComparisonWrap" class="table-wrap"></div>
+      </section>
+
+      <section class="surface-card">
+        <p class="section-caption">Interpretasi Risiko Kesalahan (Modul 7)</p>
+        <div class="risk-grid">
+          <div class="risk-card">
+            <h4>
+              <span class="material-symbols-rounded" aria-hidden="true">warning</span>
+              False Negative (FN) — Risiko Utama
+            </h4>
+            <p>Peminjam yang sebenarnya akan terlambat tidak terdeteksi model sehingga tidak menerima pengingat dini. Akibatnya buku tertahan lebih lama dan sirkulasi koleksi kampus terganggu.</p>
+          </div>
+          <div class="risk-card">
+            <h4>
+              <span class="material-symbols-rounded" aria-hidden="true">notifications_active</span>
+              False Positive (FP) — Risiko Lebih Ringan
+            </h4>
+            <p>Peminjam yang disiplin tetap menerima notifikasi pengingat tambahan. Biayanya jauh lebih rendah daripada FN, sehingga threshold dioptimalkan untuk menjaga keseimbangan Recall tinggi dan F1-score.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="footer-caption">Sistem pendukung pengingat dini perpustakaan &middot; REST API aktif di /api/predict, /api/logs, /api/stats/monthly, dan /api/model-info</p>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

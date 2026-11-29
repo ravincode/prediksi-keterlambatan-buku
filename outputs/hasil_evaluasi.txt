@@ -1,0 +1,69 @@
+==============================================================================
+EVALUASI & PERBANDINGAN MODEL — SISTEM INFORMASI PERPUSTAKAAN (FASE 2)
+==============================================================================
+Versi Model       : perpustakaan_v2.0
+Model Terpilih    : MLPClassifier (Tuned)
+Best Params       : {'clf__alpha': 0.01, 'clf__hidden_layer_sizes': (8,), 'clf__learning_rate_init': 0.01}
+Sumber Dataset    : data/dataset_perpustakaan.csv
+Total Baris       : 560 | Fitur: ['jumlah_buku', 'rata_lama_pinjam', 'jenis_anggota']
+Distribusi Kelas  : {'0': 340, '1': 220} (Positif = 1: Terlambat, 39.29%)
+Pembagian Data    : Latih = 448 (80%), Uji = 112 (20%, stratified, random_state=42)
+Validasi Silang   : Stratified 5-Fold CV pada data latih (anti data leakage via Pipeline)
+Decision Threshold: 0.40 (dipilih dari probabilitas OOF data latih)
+
+--- 1. Perbandingan 4 Model (Stratified 5-Fold CV: Mean +/- Std) ---
+- Baseline (Dummy most_frequent)   | Acc: 60.71% (+/-0.41%) | Prec:  0.00% | Rec:  0.00% | F1:  0.00% | AUC: 0.5000
+- Logistic Regression              | Acc: 80.56% (+/-4.47%) | Prec: 76.79% | Rec: 72.71% | F1: 74.63% | AUC: 0.8726
+- MLPClassifier (Tuned)            | Acc: 80.12% (+/-4.80%) | Prec: 74.88% | Rec: 74.46% | F1: 74.61% | AUC: 0.8661
+- Random Forest (Tuned)            | Acc: 79.45% (+/-4.07%) | Prec: 76.49% | Rec: 69.89% | F1: 72.71% | AUC: 0.8550
+
+--- 2. Evaluasi Hold-out Test Set (Default Threshold 0.50) ---
+- Baseline (Dummy most_frequent)   | Acc: 60.71% | Prec:  0.00% | Rec:  0.00% | F1:  0.00% | AUC: 0.5000
+- Logistic Regression              | Acc: 75.89% | Prec: 75.76% | Rec: 56.82% | F1: 64.94% | AUC: 0.8406
+- MLPClassifier (Tuned)            | Acc: 74.11% | Prec: 74.19% | Rec: 52.27% | F1: 61.33% | AUC: 0.8412
+- Random Forest (Tuned)            | Acc: 74.11% | Prec: 72.73% | Rec: 54.55% | F1: 62.34% | AUC: 0.8449
+
+--- 3. Hasil Final Model Terpilih pada Test Set (Threshold = 0.40) ---
+Confusion Matrix [labels=[0, 1]]:
+[[56 12]
+ [12 32]]
+TN (Aktual 0, Prediksi 0) = 56
+FP (Aktual 0, Prediksi 1) = 12
+FN (Aktual 1, Prediksi 0) = 12
+TP (Aktual 1, Prediksi 1) = 32
+
+--- 4. Perhitungan Manual Langkah demi Langkah ---
+1. Accuracy  = (TP + TN) / (TP + TN + FP + FN) = (32 + 56) / 112 = 88/112 = 0.7857 (78.57%)
+2. Precision = TP / (TP + FP) = 32 / (32 + 12) = 32/44 = 0.7273 (72.73%)
+3. Recall    = TP / (TP + FN) = 32 / (32 + 12) = 32/44 = 0.7273 (72.73%)
+4. F1-score  = 2 * (0.7273 * 0.7273) / (0.7273 + 0.7273) = 0.7273 (72.73%)
+5. ROC-AUC   = 0.8412
+
+--- 5. Classification Report (scikit-learn) ---
+precision    recall  f1-score   support
+
+Tepat Waktu (0)       0.82      0.82      0.82        68
+  Terlambat (1)       0.73      0.73      0.73        44
+
+       accuracy                           0.79       112
+      macro avg       0.78      0.78      0.78       112
+   weighted avg       0.79      0.79      0.79       112
+
+--- 6. Cuplikan Analisis Decision Threshold (OOF Data Latih) ---
+  thr=0.30 | Acc=74.33% | Prec=63.32% | Rec=82.39% | F1=71.60%
+  thr=0.34 | Acc=75.22% | Prec=65.12% | Rec=79.55% | F1=71.61%
+  thr=0.38 | Acc=77.23% | Prec=68.32% | Rec=78.41% | F1=73.02%
+  thr=0.42 | Acc=77.90% | Prec=70.37% | Rec=75.57% | F1=72.88%
+  thr=0.46 | Acc=79.02% | Prec=72.53% | Rec=75.00% | F1=73.74%
+  thr=0.50 | Acc=80.13% | Prec=74.86% | Rec=74.43% | F1=74.64%
+  thr=0.54 | Acc=80.36% | Prec=77.85% | Rec=69.89% | F1=73.65%
+  thr=0.58 | Acc=79.46% | Prec=79.17% | Rec=64.77% | F1=71.25%
+  thr=0.62 | Acc=78.79% | Prec=81.89% | Rec=59.09% | F1=68.65%
+  thr=0.66 | Acc=78.12% | Prec=83.62% | Rec=55.11% | F1=66.44%
+  thr=0.70 | Acc=77.46% | Prec=87.13% | Rec=50.00% | F1=63.54%
+
+Artefak Model         : models/model_perpustakaan.joblib
+Metadata Model        : models/model_metadata.json
+Plot Confusion Matrix : outputs/cm_perpustakaan.png
+Plot Perbandingan     : outputs/cmp_perpustakaan.png
+Plot Threshold Curve  : outputs/threshold_curve.png
