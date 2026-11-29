@@ -152,17 +152,3 @@ curl -s -X POST http://localhost:5000/api/predict \
 # Statistik bulanan & unduh riwayat CSV
 curl -s "http://localhost:5000/api/stats/monthly?limit=12"
 curl -s -o log_prediksi.csv "http://localhost:5000/api/logs?format=csv"
-```
-
----
-
-## 7. Pembagian Peran Tim & Konvensi GitHub
-
-| Peran | Fokus Tanggung Jawab |
-| :--- | :--- |
-| **Backend & Database Lead** | Struktur modular Flask, `LogRepository` SQLite, endpoint REST API, validasi, & keamanan `X-API-Key` |
-| **ML & Evaluasi Lead** | Generator dataset, *Stratified 5-Fold CV*, *hyperparameter tuning*, analisis *threshold*, & artefak `outputs/` |
-| **Frontend UI/UX Lead** | Desain Google Pixel OS (Pixel Sage Green), modularisasi CSS/JS, dan 3 tab antarmuka web |
-| **QA, Docs, & DevOps Lead** | Rangkaian uji otomatis `pytest`, kontrak API (`docs/api_contract.md`), `Dockerfile`/`Procfile`, & `README.md` |
-
-Konvensi Git menggunakan branch `main` (stabil), `develop` (integrasi), branch fitur `feat/<nama-fitur>`, serta format pesan commit *Conventional Commits* (`feat(...)`, `fix(...)`, `refactor(...)`, `test(...)`, `docs(...)`).
