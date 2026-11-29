@@ -152,3 +152,24 @@ curl -s -X POST http://localhost:5000/api/predict \
 # Statistik bulanan & unduh riwayat CSV
 curl -s "http://localhost:5000/api/stats/monthly?limit=12"
 curl -s -o log_prediksi.csv "http://localhost:5000/api/logs?format=csv"
+
+```
+
+---
+
+## 7. Gambaran Ouput Website
+
+<img width="1055" height="906" alt="Screenshot 2026-11-29 202015" src="https://github.com/user-attachments/assets/0c6868f9-f1c3-4fbc-922f-569365cf9ba4" />
+<img width="997" height="592" alt="Screenshot 2026-11-29 202046" src="https://github.com/user-attachments/assets/d14ada0e-9f3b-4d3e-bb93-8f597be5a30c" />
+<img width="995" height="427" alt="Screenshot 2026-11-29 202059" src="https://github.com/user-attachments/assets/a99f5adb-2996-4507-8dc5-db41f616dc20" />
+<img width="990" height="733" alt="Screenshot 2026-11-29 202118" src="https://github.com/user-attachments/assets/b1e6a9e2-69b1-4380-a1fc-bca9d1143686" />
+<img width="1017" height="923" alt="Screenshot 2026-11-29 202131" src="https://github.com/user-attachments/assets/103fa99b-b95f-407d-89ec-a1e00f7b9469" />
+<img width="1036" height="712" alt="Screenshot 2026-11-29 202142" src="https://github.com/user-attachments/assets/dfa9324e-f995-4d02-9b69-cba65e1de78d" />
+<img width="1022" height="481" alt="Screenshot 2026-11-29 202220" src="https://github.com/user-attachments/assets/13db1af3-642c-493e-a282-9e2d2a4d75c2" />
+<img width="990" height="437" alt="Screenshot 2026-11-29 202229" src="https://github.com/user-attachments/assets/a1a4440a-2c20-48fc-8630-2f66b4f63d5e" />
+
+
+
+
+
+
